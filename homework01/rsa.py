@@ -9,8 +9,20 @@ def is_prime(n):
     >>> is_prime(8)
     False
     """
-    # PUT YOUR CODE HERE
-    pass
+    if n == 2:
+        return True
+    if n < 2:
+        return False
+    delit = []
+    for i in range (2, n):
+        if n % i == 0:
+            delit.append(i)
+
+    if len(delit) == 0:
+        return True
+    else:
+        return False
+
 
 
 def gcd(a, b):
