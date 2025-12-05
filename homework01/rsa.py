@@ -32,8 +32,18 @@ def gcd(a, b):
     >>> gcd(3, 7)
     1
     """
-    # PUT YOUR CODE HERE
-    pass
+    delit_a = [1]
+    for i in range(2, a):
+        if a % i == 0:
+            delit_a.append(i)
+            if i != (a // i):
+                delit_a.append(a // i)
+
+    delit_a.sort(reverse=True)
+    for i in delit_a:
+        if b % i == 0:
+            return i
+
 
 
 def multiplicative_inverse(e, phi):
