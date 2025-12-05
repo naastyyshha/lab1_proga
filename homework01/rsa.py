@@ -51,8 +51,20 @@ def multiplicative_inverse(e, phi):
     >>> multiplicative_inverse(7, 40)
     23
     """
-    # PUT YOUR CODE HERE
-    pass
+    original_phi = phi
+    x1, x2 = 0, 1
+    y1, y2 = 1, 0
+
+    while phi != 0:
+        q = e // phi
+        e, phi = phi, e % phi
+        x1, x2 = x2 - q * x1, x1
+        y1, y2 = y2 - q * y1, y1
+
+    if x2 < 0:
+        x2 += original_phi
+    return x2
+
 
 
 def generate_keypair(p, q):
@@ -62,10 +74,10 @@ def generate_keypair(p, q):
         raise ValueError('p and q cannot be equal')
 
     # n = pq
-    # PUT YOUR CODE HERE
+    n = p * q
 
     # phi = (p-1)(q-1)
-    # PUT YOUR CODE HERE
+    phi = (p - 1) * (q - 1)
 
     # Choose an integer e such that e and phi(n) are coprime
     e = random.randrange(1, phi)
